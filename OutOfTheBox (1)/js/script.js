@@ -211,17 +211,43 @@ function toggleFaq(index) {
 }
 
 // 9. Contact Form Logic
-function handleContactSubmit(event) {
-    event.preventDefault(); // Prevents page reload
-    
-    // In a Python backend, you would use fetch() or AJAX here to send data to app.py
-    
-    // Show success state
-    document.getElementById('contact-form').classList.add('hidden');
-    document.getElementById('contact-success').classList.remove('hidden');
-    document.getElementById('contact-success').classList.add('flex');
-}
+function handleRegisterSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
 
+    // Button loading state
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+        <span class="inline-flex items-center gap-2">
+            Submitting...
+        </span>
+    `;
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: new FormData(form)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.result === 'success') {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('register-success').classList.remove('hidden');
+        } else {
+            throw new Error(data.error || 'Submission failed');
+        }
+    })
+    .catch(error => {
+        console.error('Submission error:', error);
+        alert('There was a problem submitting your registration. Please try again or message us on WhatsApp.');
+    })
+    .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        lucide.createIcons();
+    });
+} 
 function resetContactForm() {
     document.getElementById('contact-form').reset();
     document.getElementById('contact-success').classList.add('hidden');
