@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#08130c" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    
+    <title>Build Out Of The Box — Hands-on Engineering Workshops for Kids 8–12</title>
+    <meta name="description" content="Weekend engineering workshops where children aged 8–12 build real structures — bridges, towers, cranes and more — while growing creativity, teamwork and problem-solving skills.">
+    <!-- Favicons -->
+    <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/images/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/apple-icon.png">
+    
+    <!-- Social Sharing (Open Graph) -->
+    <meta property="og:image" content="assets/images/opengraph-image.png">
+    <meta name="keywords" content="engineering workshops for kids, STEM for children, hands-on learning, kids engineering, weekend workshops, Build Out Of The Box">
+    <meta name="author" content="Build Out Of The Box">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Build Out Of The Box — Engineering Workshops for Kids">
+    <meta property="og:description" content="Hands-on weekend engineering workshops for children aged 8–12. Build. Learn. Create.">
+    <meta property="og:site_name" content="Build Out Of The Box">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Build Out Of The Box — Engineering Workshops for Kids">
+    <meta name="twitter:description" content="Hands-on weekend engineering workshops for children aged 8–12. Build. Learn. Create.">
+
+    <!-- Google Fonts: Manrope & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dark Mode Initializer -->
+    <script>
+        (function(){
+            try {
+                var t = localStorage.getItem('bootb-theme');
+                if(t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                    document.documentElement.classList.add('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(var(--border))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                        brand: {
+                            "green-soft": "#e8f5e9", // Adjust this hex to match your actual brand green
+                            "orange-soft": "#fff3e0", // Adjust this hex to match your actual brand orange
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-background">
+
+    <!-- UI Elements -->
+    <div id="scroll-progress"></div>
+    <header class="fixed inset-x-0 top-0 z-50 px-4 pt-3">
+        <!-- Scroll Progress Bar -->
+        <div class="fixed top-0 left-0 h-1 bg-primary z-[60] transition-all duration-150" id="scroll-progress" style="width: 0%;"></div>
+        <nav id="main-nav" class="mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 border border-transparent" aria-label="Primary">
+        
+            <a href="#home" class="flex items-center gap-2.5">
+                <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                    <i data-lucide="blocks" class="size-5"></i>
+                </span>
+                <span class="font-display text-[15px] font-bold leading-tight tracking-tight">
+                    Build Out
+                    <span class="block text-[11px] font-medium text-muted-foreground">Of The Box</span>
+                </span>
+            </a>
+
+            <ul class="hidden items-center gap-1 lg:flex">
+                <li><a href="#home" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Home</a></li>
+                <li><a href="#about" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">About</a></li>
+                <li><a href="#programs" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Programs</a></li>
+                <li><a href="#gallery" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Gallery</a></li>
+                <li><a href="#testimonials" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Testimonials</a></li>
+                <li><a href="#faqs" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">FAQs</a></li>
+                <li><a href="#contact" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card">
+                    <i data-lucide="moon" class="size-5 dark:hidden"></i>
+                    <i data-lucide="sun" class="size-5 hidden dark:block"></i>
+                </button>
+                <a href="register.html" class="hidden rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-secondary-foreground shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5 sm:inline-flex">
+                    Register
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card lg:hidden">
+                    <i data-lucide="menu" id="menu-icon" class="size-5"></i>
+                    <i data-lucide="x" id="close-icon" class="size-5 hidden"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden mx-auto mt-2 max-w-6xl rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-lift)] lg:hidden transition-opacity duration-200">
+        <ul class="flex flex-col">
+            <li><a href="#home" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Home</a></li>
+            <li><a href="#about" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">About</a></li>
+            <li><a href="#programs" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Programs</a></li>
+            <li><a href="#gallery" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Gallery</a></li>
+            <li><a href="#testimonials" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Testimonials</a></li>
+            <li><a href="#faqs" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">FAQs</a></li>
+            <li><a href="#contact" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Contact</a></li>
+        </ul>
+        <a href="register.html" class="mobile-link mt-2 block rounded-xl bg-secondary px-4 py-3 text-center text-base font-semibold text-secondary-foreground">
+            Register Now
+        </a>
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <section id="home" class="relative overflow-hidden bg-mesh pt-28 pb-16 sm:pt-32 lg:pt-36">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+        
+        <!-- Text Content -->
+        <div class="animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-primary shadow-[var(--shadow-soft)]">
+                <span class="flex size-2 rounded-full bg-secondary"></span>
+                Weekend engineering workshops · Ages 8–12
+            </div>
+
+            <h1 class="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+                Build. Learn. 
+                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Create.</span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+                Hands-on engineering workshops where children build real structures while developing creativity, teamwork and problem-solving skills.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a href="register.html" class="group inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-base font-semibold text-secondary-foreground shadow-[var(--shadow-lift)] transition-transform hover:-translate-y-0.5">
+                    Register Now
+                    <i data-lucide="arrow-right" class="size-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+                <a href="#programs" class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-base font-semibold text-foreground transition-colors hover:bg-muted">
+                    Explore Workshops
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <dl class="mt-12 grid max-w-lg grid-cols-2 gap-6 sm:grid-cols-4">
+                <div>
+                    <dt class="font-display text-2xl font-bold text-primary sm:text-3xl">1200<span class="text-xl">+</span></dt>
+                    <dd class="mt-1 text-xs leading-snug text-muted-foreground">Young builders</dd>
+                </div>
+                <div>
+                    <dt class="font-display text-2xl font-bold text-primary sm:text-3xl">40<span class="text-xl">+</span></dt>
+                    <dd class="mt-1 text-xs leading-snug text-muted-foreground">Workshops run</dd>
+                </div>
+                <div>
+                    <dt class="font-display text-2xl font-bold text-primary sm:text-3xl">7</dt>
+                    <dd class="mt-1 text-xs leading-snug text-muted-foreground">Signature builds</dd>
+                </div>
+                <div>
+                    <dt class="font-display text-2xl font-bold text-primary sm:text-3xl">98<span class="text-xl">%</span></dt>
+                    <dd class="mt-1 text-xs leading-snug text-muted-foreground">Parents recommend</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Image Content & Floating Cards -->
+        <div class="relative animate-fade-in-scale">
+            <div class="relative aspect-square overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-lift)]">
+                <img src="assets/images/hero.png" alt="Children building engineering models" class="object-cover w-full h-full">
+            </div>
+
+            <!-- Floating Card 1 -->
+            <div class="absolute -left-3 top-10 flex items-center gap-2.5 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur sm:-left-6 animate-float">
+                <span class="flex size-9 items-center justify-center rounded-xl bg-brand-orange-soft text-secondary">
+                    <i data-lucide="wrench" class="size-5"></i>
+                </span>
+                <div>
+                    <p class="text-sm font-semibold leading-none">Real builds</p>
+                    <p class="mt-1 text-xs text-muted-foreground">Take one home weekly</p>
+                </div>
+            </div>
+
+            <!-- Floating Card 2 -->
+            <div class="absolute -right-2 bottom-10 flex items-center gap-2.5 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur sm:-right-5 animate-float-delayed">
+                <span class="flex size-9 items-center justify-center rounded-xl bg-brand-green-soft text-primary">
+                    <i data-lucide="shield-check" class="size-5"></i>
+                </span>
+                <div>
+                    <p class="text-sm font-semibold leading-none">Safe & guided</p>
+                    <p class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                        <i data-lucide="star" class="size-3 fill-secondary text-secondary"></i> Expert mentors
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+        </section>
+        <section id="features" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+            <!-- Section Heading -->
+            <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Why parents choose us</p>
+                <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Learning that sticks because they built it</h2>
+                <p class="mt-4 text-lg text-muted-foreground">Every workshop is designed to grow real skills — not just keep children busy for an afternoon.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            
+                <!-- Feature 1 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="hammer" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Hands-on Learning</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Kids learn by doing — every session ends with a real model they built with their own hands.</p>
+                </article>
+
+                <!-- Feature 2 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="cog" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Engineering Concepts</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Load, balance, tension and structure explained simply through play and real builds.</p>
+                </article>
+
+                <!-- Feature 3 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="puzzle" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Problem Solving</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Open-ended challenges teach children to test ideas, fail safely and try again.</p>
+                </article>
+
+                <!-- Feature 4 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="users" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Teamwork</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Kids collaborate in small groups, sharing roles and building together.</p>
+                </article>
+
+                <!-- Feature 5 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="sparkles" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Creativity</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">There is never one right answer — imagination drives every design.</p>
+                </article>
+
+                <!-- Feature 6 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="heart-handshake" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Confidence Building</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Presenting a finished build to the group turns effort into pride.</p>
+                </article>
+
+                <!-- Feature 7 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="shield-check" class="size-6"></i>
+                    </span>
+                   <h3 class="mt-5 font-display text-lg font-semibold">Safe Environment</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Child-safe materials and tools with close supervision at all times.</p>
+                </article>
+
+                <!-- Feature 8 -->
+                <article class="reveal-on-scroll group h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                   <span class="flex size-12 items-center justify-center rounded-xl bg-brand-green-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <i data-lucide="graduation-cap" class="size-6"></i>
+                    </span>
+                    <h3 class="mt-5 font-display text-lg font-semibold">Experienced Mentors</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Friendly mentors trained to guide young builders at their own pace.</p>
+                </article>
+
+            </div>
+        </div>
+        </section>
+        <section id="about" class="scroll-mt-24 bg-muted/40 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="grid items-center gap-12 lg:grid-cols-2">
+                    
+                    <!-- Image -->
+                    <div class="reveal-on-scroll order-2 lg:order-1">
+                        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-lift)]">
+                            <img src="assets/images/about.png" alt="A mentor helping children assemble a cardboard structure" class="object-cover w-full h-full">
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="order-1 lg:order-2">
+                        <div class="reveal-on-scroll text-left">
+                           <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Our story</p>
+                            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Where curious kids become confident builders</h2>
+                            <p class="mt-4 text-lg text-muted-foreground">Build Out Of The Box started with a simple belief: children learn best when they make something real. We turn everyday materials into engineering playgrounds where mistakes are welcome and every idea gets built.</p>
+                        </div>
+
+                        <div class="mt-8 space-y-4">
+                    
+                            <!-- Pillar 1 -->
+                            <div class="reveal-on-scroll flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-orange-soft text-secondary">
+                                    <i data-lucide="target" class="size-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display text-base font-semibold">Our Mission</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">To make engineering feel joyful and within reach for every child, one hands-on build at a time.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pillar 2 -->
+                            <div class="reveal-on-scroll flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-orange-soft text-secondary">
+                                    <i data-lucide="eye" class="size-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display text-base font-semibold">Our Vision</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">A generation of curious, confident problem-solvers who see the world as something they can build and improve.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pillar 3 -->
+                            <div class="reveal-on-scroll flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-orange-soft text-secondary">
+                                    <i data-lucide="lightbulb" class="size-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display text-base font-semibold">Why It Matters</h3>
+                                    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Learning through creativity and real builds turns abstract ideas into lasting understanding — and lasting confidence.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+            <!-- Workshops Section -->
+        <section id="workshops" class="scroll-mt-24 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                
+               <!-- Section Heading -->
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Programs</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Seven signature builds to explore</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Each workshop is a complete, take-home project that teaches a core engineering idea through hands-on making.</p>
+                </div>
+
+                <!-- Workshops Grid -->
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            
+                    <!-- Workshop 1: Cardboard Tower -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-tower.png" alt="Cardboard Tower workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-green-soft text-primary">Beginner</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Cardboard Tower</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Design and build the tallest stable tower that can stand on its own and hold weight.</p>
+                    
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground">
+                                    <span class="font-semibold">Learning outcome: </span>Understand stability, base support and centre of gravity.
+                                </p>
+                            </div>
+
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2">
+                                    <dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt>
+                                    <dd class="mt-1 font-medium">2 Hours</dd>
+                                </div>
+                                <div class="rounded-xl border border-border py-2">
+                                    <dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt>
+                                    <dd class="mt-1 font-medium">8–12 Years</dd>
+                                </div>
+                                <div class="rounded-xl border border-border py-2">
+                                    <dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt>
+                                    <dd class="mt-1 font-medium">Beginner</dd>
+                                </div>
+                            </dl>
+
+                            <a href="register.html?workshop=cardboard-tower" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+                                Register for this
+                                <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 2: Truss Bridge -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-bridge.png" alt="Truss Bridge workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-orange-soft text-secondary">Intermediate</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Truss Bridge</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Build a triangulated truss bridge and test how much load it can carry across a gap.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Learn how triangles distribute load and add strength.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Intermediate</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=truss-bridge" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 3: Cantilever -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-cantilever.png" alt="Cantilever workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-orange-soft text-secondary">Intermediate</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Cantilever</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Extend a structure out into open space without it tipping over — pure balance engineering.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Explore counterweights, leverage and balance.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Intermediate</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=cantilever" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 4: Arch -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-arch.png" alt="Arch workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-green-soft text-primary">Beginner</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Arch</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Construct a self-supporting arch and discover why this shape has lasted for centuries.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Understand compression and how arches carry weight.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Beginner</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=arch" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 5: Cardboard Castle -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-castle.png" alt="Cardboard Castle workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-green-soft text-primary">Beginner</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Cardboard Castle</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Team up to build a grand castle with walls, towers and gates from cardboard.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Practice planning, teamwork and large-scale assembly.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Beginner</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=cardboard-castle" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 6: Working Crane -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/images/workshop-crane.png" alt="Working Crane workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-primary text-primary-foreground">Advanced</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Working Crane</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Build a crane with a pulley system that actually lifts and moves small objects.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Learn about pulleys, levers and simple machines.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Advanced</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=working-crane" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Workshop 7: Paper City -->
+                    <article class="reveal-on-scroll group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-lift)]">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                           <img src="assets/images/workshop-city.png" alt="Paper City workshop build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold bg-brand-orange-soft text-secondary">Intermediate</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="font-display text-xl font-semibold">Paper City</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Collaborate to design a whole miniature city with buildings, roads and bridges.</p>
+                            <div class="mt-4 flex items-start gap-2 rounded-xl bg-muted/70 p-3">
+                                <i data-lucide="target" class="mt-0.5 size-4 shrink-0 text-primary"></i>
+                                <p class="text-xs leading-relaxed text-foreground"><span class="font-semibold">Learning outcome: </span>Explore urban planning, scale and creative design.</p>
+                            </div>
+                            <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="clock" class="size-4"></i></dt><dd class="mt-1 font-medium">2 Hours</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="users" class="size-4"></i></dt><dd class="mt-1 font-medium">8–12 Years</dd></div>
+                                <div class="rounded-xl border border-border py-2"><dt class="flex justify-center text-muted-foreground"><i data-lucide="signal" class="size-4"></i></dt><dd class="mt-1 font-medium">Intermediate</dd></div>
+                            </dl>
+                            <a href="register.html?workshop=paper-city" class="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Register for this <i data-lucide="arrow-right" class="size-4 transition-transform group-hover/btn:translate-x-1"></i></a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <section id="program-details" class="py-20 sm:py-24">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="reveal-on-scroll relative overflow-hidden rounded-3xl bg-primary px-6 py-12 text-primary-foreground shadow-[var(--shadow-lift)] sm:px-12">
+            
+                    <!-- Decorative blur elements -->
+                    <div class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-secondary/20 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-20 -left-10 size-64 rounded-full bg-white/5 blur-3xl"></div>
+
+                    <div class="relative grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+                        
+                        <!-- Left Text Side -->
+                        <div>
+                            <span class="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-secondary-foreground">
+                                <i data-lucide="users" class="size-3.5"></i> Limited Seats
+                            </span>
+                            <h2 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
+                                One weekend program. Everything included.
+                            </h2>
+                            <p class="mt-4 max-w-md leading-relaxed text-primary-foreground/80">
+                                A complete 4-session program with all materials, tools and mentoring provided. Seats are kept small on purpose — reserve early.
+                            </p>
+                            <a href="register.html" class="group mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-base font-semibold text-secondary-foreground transition-transform hover:-translate-y-0.5">
+                                Reserve a seat
+                                <i data-lucide="arrow-right" class="size-4 transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+
+                        <!-- Right Grid Side -->
+                        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="ticket" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">₹2,500</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Workshop Fee</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="calendar-days" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">4</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Sessions</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="hammer" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">Weekend Program</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Schedule</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="hammer" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">One Build / Weekend</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Builds</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="baby" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">8–12 Years</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Age Group</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                                <i data-lucide="clock" class="size-5 text-light-green"></i>
+                                <p class="mt-3 font-display text-2xl font-bold">2 Hours</p>
+                                <p class="mt-1 text-xs text-primary-foreground/70">Session Duration</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="how-it-works" class="bg-muted/40 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+                <!-- Section Heading -->
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">How it works</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">From sign-up to a finished build</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">A simple, joyful journey your child follows every weekend.</p>
+                </div>
+
+                <!-- Steps Timeline -->
+                <div class="relative mt-16 reveal-on-scroll">
+                    <!-- Vertical Gradient Line -->
+                    <div class="absolute left-[27px] top-4 bottom-4 hidden w-px bg-gradient-to-b from-primary via-secondary to-primary sm:block" aria-hidden="true"></div>
+
+                    <ol class="space-y-6">
+                        <!-- Step 1 -->
+                        <li class="relative flex gap-5">
+                            <span class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-[var(--shadow-soft)]">1</span>
+                            <div class="flex-1 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <h3 class="font-display text-lg font-semibold">Register</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Pick a workshop and reserve your child’s seat online in minutes.</p>
+                            </div>
+                        </li>
+                        <!-- Step 2 -->
+                        <li class="relative flex gap-5">
+                            <span class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-[var(--shadow-soft)]">2</span>
+                            <div class="flex-1 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <h3 class="font-display text-lg font-semibold">Attend Weekend Workshop</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Join a friendly, mentor-led session every weekend.</p>
+                            </div>
+                        </li>
+                        <!-- Step 3 -->
+                        <li class="relative flex gap-5">
+                            <span class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-[var(--shadow-soft)]">3</span>
+                            <div class="flex-1 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <h3 class="font-display text-lg font-semibold">Build Engineering Model</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Your child builds a real structure from scratch.</p>
+                            </div>
+                        </li>
+                        <!-- Step 4 -->
+                        <li class="relative flex gap-5">
+                            <span class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-[var(--shadow-soft)]">4</span>
+                            <div class="flex-1 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <h3 class="font-display text-lg font-semibold">Learn Engineering Concepts</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Mentors connect the build to core engineering ideas.</p>
+                            </div>
+                        </li>
+                        <!-- Step 5 -->
+                        <li class="relative flex gap-5">
+                            <span class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-[var(--shadow-soft)]">5</span>
+                            <div class="flex-1 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+                                <h3 class="font-display text-lg font-semibold">Take Home Your Creation</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Every child proudly takes home the model they made.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <section id="outcomes" class="py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+                <!-- Section Heading -->
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Learning outcomes</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Skills that reach far beyond the workshop</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">What your child practises here shows up at school, at home and in how they approach every new challenge.</p>
+                </div>
+
+                <!-- Outcomes Grid -->
+                <div class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 reveal-on-scroll">
+                    <!-- Outcome 1 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="layers" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Structural Thinking</h3>
+                    </div>
+                    <!-- Outcome 2 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="users" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Teamwork</h3>
+                    </div>
+                    <!-- Outcome 3 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="puzzle" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Problem Solving</h3>
+                    </div>
+                    <!-- Outcome 4 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="sparkles" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Creativity</h3>
+                    </div>
+                    <!-- Outcome 5 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="ruler" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Precision</h3>
+                    </div>
+                    <!-- Outcome 6 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="message-square" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Speaking Skills</h3>
+                    </div>
+                    <!-- Outcome 7 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="cog" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Engineering Basics</h3>
+                    </div>
+                    <!-- Outcome 8 -->
+                    <div class="group flex h-full flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
+                        <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-green-soft text-primary transition-transform group-hover:scale-110">
+                            <i data-lucide="lightbulb" class="size-7"></i>
+                        </span>
+                        <h3 class="font-display text-base font-semibold leading-tight">Confidence</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="gallery" class="scroll-mt-24 bg-muted/40 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+                <!-- Section Heading -->
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Gallery</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Moments from our workshops</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Real builds, big smiles and proud young engineers.</p>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="mt-14 grid auto-rows-[220px] grid-cols-2 gap-4 lg:grid-cols-3 reveal-on-scroll">
+            
+                    <!-- Image 1 -->
+                    <button type="button" onclick="openGallery(0)" class="row-span-2 group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-1.png" alt="Children building a cardboard tower together" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+            
+                    <!-- Image 2 -->
+                   <button type="button" onclick="openGallery(1)" class="group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-2.png" alt="A completed truss bridge model" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+                    
+                    <!-- Image 3 -->
+                    <button type="button" onclick="openGallery(2)" class="group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-3.png" alt="Kids testing a working crane with pulleys" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+
+                    <!-- Image 4 -->
+                    <button type="button" onclick="openGallery(3)" class="row-span-2 group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-4.png" alt="A colourful paper city built by a team" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+
+                    <!-- Image 5 -->
+                    <button type="button" onclick="openGallery(4)" class="group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-5.png" alt="A child proudly holding their finished build" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+
+                    <!-- Image 6 -->
+                    <button type="button" onclick="openGallery(5)" class="group relative h-full w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-soft)]" aria-label="Open image">
+                        <img src="assets/images/gallery-6.png" alt="Mentor guiding children during a workshop" loading="lazy" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Gallery Lightbox Modal -->
+            <div id="gallery-modal" class="hidden fixed inset-0 z-[70] items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in-up" onclick="closeGallery()" role="dialog" aria-modal="true" aria-label="Image preview">
+
+                <button type="button" onclick="closeGallery()" aria-label="Close preview" class="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 z-10">
+                    <i data-lucide="x" class="size-6"></i>
+                </button>
+
+                <button type="button" onclick="prevGalleryImage(event)" aria-label="Previous image" class="absolute left-4 inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 z-10">
+                    <i data-lucide="chevron-left" class="size-6"></i>
+                </button>
+
+                <button type="button" onclick="nextGalleryImage(event)" aria-label="Next image" class="absolute right-4 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 z-10">
+                    <i data-lucide="chevron-right" class="size-6"></i>
+                </button>
+
+                <div class="relative aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-2xl" onclick="event.stopPropagation()">
+                    <img id="modal-image" src="" alt="" class="object-cover w-full h-full">
+                </div>
+            </div>
+        </section>
+        <section id="testimonials" class="scroll-mt-24 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+                <!-- Section Heading -->
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Testimonials</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Parents and kids love it here</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Hear from families whose children have grown with us.</p>
+                </div>
+
+                <div id="testimonial-container" class="relative mx-auto mt-14 max-w-3xl reveal-on-scroll">
+                    <div class="relative min-h-[300px] overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-lift)] sm:p-12">
+                        <i data-lucide="quote" class="size-10 text-brand-green-soft" aria-hidden="true"></i>
+
+                        <div id="testimonial-slides-wrapper" class="relative mt-4">
+
+                            <!-- Testimonial 1 -->
+                            <figure class="testimonial-slide transition-opacity duration-500 opacity-100">
+                                <div class="flex gap-1" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                </div>
+                                <blockquote class="mt-4 font-display text-xl font-medium leading-relaxed text-balance sm:text-2xl">
+                                    “Aarav counts down to the weekend now. He built a bridge and explained tension to us at dinner — I have never seen him this excited to learn.”
+                                </blockquote>
+                                <figcaption class="mt-6 flex items-center gap-3">
+                                    <span class="flex size-12 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">PS</span>
+                                    <div>
+                                        <p class="font-semibold">Priya Sharma</p>
+                                        <p class="text-sm text-muted-foreground">Parent of Aarav, 9</p>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Testimonial 2 -->
+                            <figure class="testimonial-slide hidden absolute top-0 left-0 w-full transition-opacity duration-500 opacity-0">
+                                <div class="flex gap-1" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                </div>
+                                <blockquote class="mt-4 font-display text-xl font-medium leading-relaxed text-balance sm:text-2xl">
+                                    “The mentors are patient and genuinely kind. Diya has grown so much more confident presenting her ideas since she started.”
+                               </blockquote>
+                               <figcaption class="mt-6 flex items-center gap-3">
+                                  <span class="flex size-12 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">RM</span>
+                                    <div><p class="font-semibold">Rahul Menon</p><p class="text-sm text-muted-foreground">Parent of Diya, 11</p></div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Testimonial 3 -->
+                            <figure class="testimonial-slide hidden absolute top-0 left-0 w-full transition-opacity duration-500 opacity-0">
+                                <div class="flex gap-1" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                </div>
+                                <blockquote class="mt-4 font-display text-xl font-medium leading-relaxed text-balance sm:text-2xl">
+                                    “A perfect mix of fun and real learning. Kabir takes home something he built every single week and shows it off proudly.”
+                                </blockquote>
+                                <figcaption class="mt-6 flex items-center gap-3">
+                                    <span class="flex size-12 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">AG</span>
+                                   <div><p class="font-semibold">Ananya Gupta</p><p class="text-sm text-muted-foreground">Parent of Kabir, 8</p></div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Testimonial 4 -->
+                            <figure class="testimonial-slide hidden absolute top-0 left-0 w-full transition-opacity duration-500 opacity-0">
+                                <div class="flex gap-1" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                </div>
+                               <blockquote class="mt-4 font-display text-xl font-medium leading-relaxed text-balance sm:text-2xl">
+                                    “Safe, well organised and hands-on. Sara now sees problems as puzzles to solve rather than reasons to give up.”
+                                </blockquote>
+                                <figcaption class="mt-6 flex items-center gap-3">
+                                    <span class="flex size-12 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">VN</span>
+                                    <div><p class="font-semibold">Vikram Nair</p><p class="text-sm text-muted-foreground">Parent of Sara, 10</p></div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Testimonial 5 -->
+                            <figure class="testimonial-slide hidden absolute top-0 left-0 w-full transition-opacity duration-500 opacity-0">
+                                <div class="flex gap-1" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i><i data-lucide="star" class="size-5 fill-secondary text-secondary"></i>
+                                </div>
+                                <blockquote class="mt-4 font-display text-xl font-medium leading-relaxed text-balance sm:text-2xl">
+                                    “Worth every rupee. The teamwork and problem-solving skills he picked up here show up in his schoolwork too.”
+                                </blockquote>
+                                <figcaption class="mt-6 flex items-center gap-3">
+                                    <span class="flex size-12 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">MI</span>
+                                    <div><p class="font-semibold">Meera Iyer</p><p class="text-sm text-muted-foreground">Parent of Advait, 12</p></div>
+                                </figcaption>
+                            </figure>
+
+                        </div>
+                    </div>
+
+                   <!-- Controls -->
+                    <div class="mt-6 flex items-center justify-center gap-4">
+                        <button type="button" onclick="prevTestimonial()" aria-label="Previous testimonial" class="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-muted">
+                            <i data-lucide="chevron-left" class="size-5"></i>
+                        </button>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="goToTestimonial(0)" aria-label="Go to testimonial 1" class="testimonial-dot h-2.5 rounded-full transition-all w-7 bg-secondary"></button>
+                            <button type="button" onclick="goToTestimonial(1)" aria-label="Go to testimonial 2" class="testimonial-dot h-2.5 rounded-full transition-all w-2.5 bg-border hover:bg-muted-foreground/40"></button>
+                            <button type="button" onclick="goToTestimonial(2)" aria-label="Go to testimonial 3" class="testimonial-dot h-2.5 rounded-full transition-all w-2.5 bg-border hover:bg-muted-foreground/40"></button>
+                            <button type="button" onclick="goToTestimonial(3)" aria-label="Go to testimonial 4" class="testimonial-dot h-2.5 rounded-full transition-all w-2.5 bg-border hover:bg-muted-foreground/40"></button>
+                            <button type="button" onclick="goToTestimonial(4)" aria-label="Go to testimonial 5" class="testimonial-dot h-2.5 rounded-full transition-all w-2.5 bg-border hover:bg-muted-foreground/40"></button>
+                        </div>
+                        <button type="button" onclick="nextTestimonial()" aria-label="Next testimonial" class="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-muted">
+                            <i data-lucide="chevron-right" class="size-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="faqs" class="scroll-mt-24 bg-muted/40 py-20 sm:py-28">
+            <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                   <p class="text-sm font-semibold tracking-wide text-secondary uppercase">FAQs</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Questions parents ask us</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Everything you need to know before your child’s first build.</p>
+                </div>
+
+                <div class="mt-12 space-y-3 reveal-on-scroll">
+
+                    <!-- FAQ 1 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(0)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">What is the age group?</span>
+                            <span id="faq-icon-0" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300 rotate-45">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                        <div id="faq-content-0" class="faq-content transition-all duration-300">
+                            <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
+                                Our workshops are designed for children aged 8 to 12 years. Activities are adapted so every child is challenged at the right level.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(1)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">How many sessions are there?</span>
+                            <span id="faq-icon-1" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                        <div id="faq-content-1" class="faq-content hidden transition-all duration-300">
+                            <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">The program runs across 4 weekend sessions, with one complete build every weekend so your child always finishes with something to take home.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(2)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">What materials are provided?</span>
+                            <span id="faq-icon-2" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                       <div id="faq-content-2" class="faq-content hidden transition-all duration-300">
+                           <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">All building materials and child-safe tools are provided at every session. Your child only needs to bring their curiosity.</p>
+                       </div>
+                   </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(3)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">Is it safe for my child?</span>
+                            <span id="faq-icon-3" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                        <div id="faq-content-3" class="faq-content hidden transition-all duration-300">
+                            <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">Yes. We use child-safe materials and tools, keep small group sizes, and mentors supervise closely throughout every session.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(4)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">How long is each session?</span>
+                            <span id="faq-icon-4" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                        <div id="faq-content-4" class="faq-content hidden transition-all duration-300">
+                            <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">Each weekend session runs for 2 hours — long enough to complete a full build while keeping young minds fresh and engaged.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                        <button type="button" onclick="toggleFaq(5)" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left">
+                            <span class="font-display text-base font-semibold sm:text-lg">Can parents attend?</span>
+                            <span id="faq-icon-5" class="faq-icon flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-green-soft text-primary transition-transform duration-300">
+                                <i data-lucide="plus" class="size-4"></i>
+                            </span>
+                        </button>
+                        <div id="faq-content-5" class="faq-content hidden transition-all duration-300">
+                            <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">Parents are welcome to drop off and pick up, and we host a short showcase so you can see what your child built.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="scroll-mt-24 py-20 sm:py-28">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+                <div class="mx-auto max-w-2xl text-center reveal-on-scroll">
+                    <p class="text-sm font-semibold tracking-wide text-secondary uppercase">Contact</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Let’s get your child building</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Have a question or want to book a seat? Reach out — we’re happy to help.</p>
+                </div>
+
+                <div class="mt-14 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+
+                    <!-- Left Info Side -->
+                    <div class="reveal-on-scroll flex flex-col gap-4">
+                        <div class="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+                            <ul class="space-y-5">
+                                <li class="flex items-start gap-4">
+                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-green-soft text-primary">
+                                        <i data-lucide="phone" class="size-5"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Phone</p>
+                                        <a href="tel:+9198205 00757" class="text-sm font-medium hover:text-primary">+91 98205 00757</a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-green-soft text-primary">
+                                        <i data-lucide="mail" class="size-5"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Email</p>
+                                        <a href="mailto:buildoutofthebox@gmail.com" class="text-sm font-medium hover:text-primary">buildoutofthebox@gmail.com</a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-green-soft text-primary">
+                                        <i data-lucide="map-pin" class="size-5"></i>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Address</p>
+                                        <p class="text-sm font-medium text-pretty">Andheri East, India</p>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <a href="https://wa.me/9198205 00757" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+                                <i data-lucide="message-circle" class="size-4"></i>
+                                Chat on WhatsApp
+                            </a>
+
+                            <div class="mt-5 flex gap-2">
+                                <a href="#" aria-label="Instagram" class="inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                                    <i data-lucide="instagram" class="size-4"></i>
+                                </a>
+                                <a href="#" aria-label="Facebook" class="inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                                    <i data-lucide="facebook" class="size-4"></i>
+                                </a>
+                                <a href="#" aria-label="Youtube" class="inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                                    <i data-lucide="youtube" class="size-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-muted shadow-[var(--shadow-soft)]">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center text-muted-foreground">
+                                <i data-lucide="map-pin" class="size-8 text-primary"></i>
+                                <p class="text-sm font-medium">Google Maps embed placeholder</p>
+                                <p class="text-xs">[Editable: paste your Maps iframe here]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Side -->
+                    <div class="reveal-on-scroll" style="transition-delay: 100ms;">
+                        <div class="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
+
+                            <!-- Contact Form -->
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="grid gap-4">
+                                <div class="grid gap-4 sm:grid-cols-2">
+                                    <div>
+                                        <label for="c-name" class="mb-1.5 block text-sm font-medium">Your name</label>
+                                        <input id="c-name" name="name" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="Full name">
+                                    </div>
+                                   <div>
+                                      <label for="c-phone" class="mb-1.5 block text-sm font-medium">Phone</label>
+                                        <input id="c-phone" name="phone" type="tel" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="+91 00000 00000">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="c-email" class="mb-1.5 block text-sm font-medium">Email</label>
+                                    <input id="c-email" name="email" type="email" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="you@example.com">
+                                </div>
+                                <div>
+                                    <label for="c-message" class="mb-1.5 block text-sm font-medium">Message</label>
+                                    <textarea id="c-message" name="message" rows="5" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none" placeholder="Tell us how we can help…"></textarea>
+                                </div>
+                                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-3.5 text-base font-semibold text-secondary-foreground transition-transform hover:-translate-y-0.5">
+                                    <i data-lucide="send" class="size-4"></i>
+                                    Send message
+                                </button>
+                            </form>
+
+                            <!-- Success State (Hidden by default) -->
+                            <div id="contact-success" class="hidden flex-col items-center justify-center text-center min-h-[420px]">
+                                <i data-lucide="check-circle-2" class="size-14 text-primary"></i>
+                                <h3 class="mt-4 font-display text-2xl font-bold">Message sent!</h3>
+                                <p class="mt-2 max-w-sm text-muted-foreground">Thanks for reaching out. Our team will get back to you shortly.</p>
+                                <button type="button" onclick="resetContactForm()" class="mt-6 rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-muted">
+                                    Send another message
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer & Floating Elements -->
+    <footer id="footer" class="border-t border-border bg-muted/40">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+                
+                <!-- Brand & Social -->
+                <div class="max-w-xs">
+                    <a href="#home" class="flex items-center gap-2.5">
+                        <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                            <i data-lucide="blocks" class="size-5"></i>
+                        </span>
+                        <span class="font-display text-base font-bold leading-tight">Build Out Of The Box</span>
+                    </a>
+                    <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+                        Hands-on weekend engineering workshops where children aged 8–12 build real structures and grow real skills.
+                    </p>
+                    <div class="mt-5 flex gap-2">
+                        <a href="#" aria-label="Instagram" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="instagram" class="size-4"></i></a>
+                        <a href="#" aria-label="Facebook" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="facebook" class="size-4"></i></a>
+                        <a href="#" aria-label="YouTube" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="youtube" class="size-4"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="linkedin" class="size-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Quick Links</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#home" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Home</a></li>
+                        <li><a href="#about" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Programs</a></li>
+                        <li><a href="#gallery" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Gallery</a></li>
+                        <li><a href="#testimonials" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Testimonials</a></li>
+                        <li><a href="#faqs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQs</a></li>
+                        <li><a href="#contact" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Programs</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cardboard Tower</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Truss Bridge</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cantilever</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arch</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cardboard Castle</a></li>
+                        <li><a href="#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Working Crane</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Contact</h3>
+                    <ul class="mt-4 space-y-3 text-sm text-muted-foreground">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="size-4 shrink-0"></i>
+                            <a href="tel:+9198205 00757" class="hover:text-foreground">+91 98205 00757</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="size-4 shrink-0"></i>
+                            <a href="mailto:buildoutofthebox@gmail.com" class="hover:text-foreground">buildoutofthebox@gmail.com</a>
+                        </li>
+                        <li class="text-pretty">Andheri East, Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright & Legal -->
+            <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row">
+                <p id="copyright-year">© Build Out Of The Box. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-foreground">Privacy Policy</a>
+                    <a href="#" class="hover:text-foreground">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div id="back-to-top">
+        <button type="button" onclick="scrollToTop()" id="back-to-top-btn" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-lift)] transition-all duration-300 opacity-0 translate-y-3 pointer-events-none hover:-translate-y-1">
+            <i data-lucide="arrow-up" class="size-5"></i>
+        </button>
+    </div>
+    <div id="whatsapp-fab">
+        <a href="https://wa.me/919820500757" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="fixed bottom-6 left-6 z-50 inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[var(--shadow-lift)] transition-transform hover:-translate-y-0.5">
+            <!-- Kept the exact SVG provided in the original file for brand accuracy -->
+           <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.898 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24.044 12.045.044 5.463.044.104 5.403.101 11.986c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a11.96 11.96 0 005.71 1.454h.006c6.585 0 11.946-5.359 11.949-11.945a11.9 11.9 0 00-3.480-8.408" />
+           </svg>
+        </a>
+    </div>
+    
+
+    <!-- Global JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

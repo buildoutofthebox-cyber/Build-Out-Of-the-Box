@@ -1,0 +1,175 @@
+/* css/style.css */
+
+/* --- Theme Variables --- */
+:root {
+  /* Base settings */
+  color-scheme: light;
+  --radius: 1rem;
+
+  /* Fonts */
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  /* Core Colors */
+  --background: #ffffff;
+  --foreground: #142319;
+  --card: #ffffff;
+  --card-foreground: #142319;
+  --popover: #ffffff;
+  --popover-foreground: #142319;
+  
+  --primary: #14532d;
+  --primary-foreground: #ffffff;
+  --secondary: #f97316;
+  --secondary-foreground: #ffffff;
+  
+  --muted: #f2f7f3;
+  --muted-foreground: #566a5c;
+  --accent: #dcfce7;
+  --accent-foreground: #14532d;
+  
+  --destructive: #dc2626;
+  --border: #e7eee9;
+  --input: #e7eee9;
+  --ring: #14532d;
+
+  /* Brand Specific Colors */
+  --brand-green: #14532d;
+  --brand-green-soft: #dcfce7;
+  --brand-orange: #f97316;
+  --brand-orange-soft: #ffedd5;
+  --light-green: #86efac;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+
+  /* Shadows */
+  --shadow-soft: 0 1px 2px rgba(20, 83, 45, 0.04), 0 8px 24px rgba(20, 83, 45, 0.06);
+  --shadow-lift: 0 2px 4px rgba(20, 83, 45, 0.05), 0 18px 40px rgba(20, 83, 45, 0.12);
+}
+
+/* --- Dark Mode Variables --- */
+.dark {
+  color-scheme: dark;
+  --background: #08130c;
+  --foreground: #e9f6ec;
+  --card: #0e1e14;
+  --card-foreground: #e9f6ec;
+  --popover: #0e1e14;
+  --popover-foreground: #e9f6ec;
+  
+  --primary: #34d17a;
+  --primary-foreground: #052012;
+  --secondary: #fb8b3c;
+  --secondary-foreground: #1a0f04;
+  
+  --muted: #12241a;
+  --muted-foreground: #9db3a5;
+  --accent: #14532d;
+  --accent-foreground: #dcfce7;
+  
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #34d17a;
+
+  --brand-green: #34d17a;
+  --brand-green-soft: #14532d;
+  --brand-orange: #fb8b3c;
+  --brand-orange-soft: #3a2410;
+  --light-green: #34d17a;
+}
+
+/* --- Base Resets --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv01';
+}
+
+*, ::before, ::after {
+  border-color: var(--border);
+  outline-color: rgba(20, 83, 45, 0.5); /* fallback for ring/50 */
+}
+
+/* --- Custom Utility Classes --- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.bg-mesh {
+  background-image:
+    radial-gradient(60% 60% at 12% 8%, color-mix(in srgb, var(--brand-green-soft) 90%, transparent), transparent 70%),
+    radial-gradient(50% 55% at 92% 4%, color-mix(in srgb, var(--brand-orange-soft) 80%, transparent), transparent 70%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* --- Custom Animations --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 4.5s ease-in-out infinite 0.4s;
+}
+/* --- Scroll Reveal Effects --- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

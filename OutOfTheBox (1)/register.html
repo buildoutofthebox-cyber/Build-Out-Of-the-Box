@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#08130c" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    
+    <title>Register · Build Out Of The Box</title>
+    <meta name="description" content="Reserve your child’s seat for a hands-on weekend engineering workshop at Build Out Of The Box.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Global CSS & Tailwind -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Dark Mode Initializer -->
+    <script>
+        (function(){
+            try {
+                var t = localStorage.getItem('bootb-theme');
+                if(t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                    document.documentElement.classList.add('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(var(--border))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                           DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                        brand: {
+                            "green-soft": "#e8f5e9", // Adjust this hex to match your actual brand green
+                            "orange-soft": "#fff3e0", // Adjust this hex to match your actual brand orange
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-background">
+
+    <!-- Navigation Bar -->
+    <header class="fixed inset-x-0 top-0 z-50 px-4 pt-3">
+      <!-- Scroll Progress Bar -->
+      <div class="fixed top-0 left-0 h-1 bg-primary z-[60] transition-all duration-150" id="scroll-progress" style="width: 0%;"></div>
+        <nav id="main-nav" class="mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 border border-transparent" aria-label="Primary">
+            <a href="index.html#home" class="flex items-center gap-2.5">
+                <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                    <i data-lucide="blocks" class="size-5"></i>
+                </span>
+                <span class="font-display text-[15px] font-bold leading-tight tracking-tight">
+                    Build Out
+                    <span class="block text-[11px] font-medium text-muted-foreground">Of The Box</span>
+                </span>
+            </a>
+
+            <ul class="hidden items-center gap-1 lg:flex">
+                <li><a href="index.html#home" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Home</a></li>
+                <li><a href="index.html#about" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">About</a></li>
+                <li><a href="index.html#programs" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Programs</a></li>
+                <li><a href="index.html#gallery" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Gallery</a></li>
+                <li><a href="index.html#testimonials" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Testimonials</a></li>
+                <li><a href="index.html#faqs" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">FAQs</a></li>
+                <li><a href="index.html#contact" class="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card">
+                    <i data-lucide="moon" class="size-5 dark:hidden"></i>
+                    <i data-lucide="sun" class="size-5 hidden dark:block"></i>
+                </button>
+                <a href="register.html" class="hidden rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-secondary-foreground shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5 sm:inline-flex">
+                    Register
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card lg:hidden">
+                    <i data-lucide="menu" id="menu-icon" class="size-5"></i>
+                    <i data-lucide="x" id="close-icon" class="size-5 hidden"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden mx-auto mt-2 max-w-6xl rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-lift)] lg:hidden transition-opacity duration-200">
+            <ul class="flex flex-col">
+                <li><a href="index.html#home" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Home</a></li>
+                <li><a href="index.html#about" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">About</a></li>
+                <li><a href="index.html#programs" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Programs</a></li>
+                <li><a href="index.html#gallery" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Gallery</a></li>
+                <li><a href="index.html#testimonials" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Testimonials</a></li>
+                <li><a href="index.html#faqs" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">FAQs</a></li>
+                <li><a href="index.html#contact" class="mobile-link block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted">Contact</a></li>
+            </ul>
+            <a href="register.html" class="mobile-link mt-2 block rounded-xl bg-secondary px-4 py-3 text-center text-base font-semibold text-secondary-foreground">
+                Register Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="bg-mesh pt-28 pb-20 sm:pt-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            
+            <div class="mx-auto max-w-2xl text-center">
+                <span class="inline-flex items-center gap-2 rounded-full bg-brand-green-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                    Registration
+                </span>
+                <h1 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
+                    Reserve your child’s seat
+                </h1>
+                <p class="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">
+                    Fill in the details below and our team will confirm the batch. It only takes a minute.
+                </p>
+            </div>
+
+            <div class="mt-12 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+                
+                <!-- Sidebar: What's Included -->
+                <aside class="lg:sticky lg:top-28">
+                    <div class="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+                        <h2 class="font-display text-lg font-semibold">What’s included</h2>
+                        
+                        <ul class="mt-4 space-y-3">
+                            <li class="flex items-start gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-primary"></i>
+                                <span class="text-muted-foreground">All materials & tools included</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-primary"></i>
+                                <span class="text-muted-foreground">Small groups, close mentoring</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-primary"></i>
+                                <span class="text-muted-foreground">A finished model to take home</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-primary"></i>
+                                <span class="text-muted-foreground">Child-safe, supervised environment</span>
+                            </li>
+                        </ul>
+
+                        <!-- Program Details Grid -->
+                        <div class="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-6">
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">₹2,500</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Workshop Fee</p>
+                            </div>
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">4</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Sessions</p>
+                            </div>
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">Weekend Program</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Schedule</p>
+                            </div>
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">One Build / Weekend</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Builds</p>
+                            </div>
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">8–12 Years</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Age Group</p>
+                            </div>
+                            <div class="rounded-xl bg-muted/60 p-3">
+                                <p class="font-display text-lg font-bold text-primary">2 Hours</p>
+                                <p class="mt-0.5 text-xs text-muted-foreground">Session Duration</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Registration Form Container -->
+                <div>
+                    <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-lift)] sm:p-8 transition-opacity duration-300">
+                        <div class="grid gap-5">
+                            
+                            <!-- Names -->
+                            <div class="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="student" class="mb-1.5 block text-sm font-medium">Student name</label>
+                                    <input id="student" name="student" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="Child’s full name">
+                                </div>
+                                <div>
+                                    <label for="parent" class="mb-1.5 block text-sm font-medium">Parent name</label>
+                                    <input id="parent" name="parent" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="Parent / guardian name">
+                                </div>
+                            </div>
+
+                            <!-- Age, Phone, Email -->
+                            <div class="grid gap-5 sm:grid-cols-3">
+                                <div>
+                                    <label for="age" class="mb-1.5 block text-sm font-medium">Age</label>
+                                    <input id="age" name="age" type="number" min="8" max="12" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="8–12">
+                                </div>
+                                <div>
+                                    <label for="phone" class="mb-1.5 block text-sm font-medium">Phone</label>
+                                    <input id="phone" name="phone" type="tel" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="+91">
+                                </div>
+                                <div>
+                                    <label for="email" class="mb-1.5 block text-sm font-medium">Email</label>
+                                    <input id="email" name="email" type="email" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="you@example.com">
+                                </div>
+                            </div>
+
+                            <!-- Selections -->
+                            <div class="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="workshop" class="mb-1.5 block text-sm font-medium">Workshop selection</label>
+                                    <div class="relative">
+                                        <select id="workshop" name="workshop" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none pr-10">
+                                            <option value="" disabled selected>Choose a workshop</option>
+                                            <option value="cardboard-tower">Cardboard Tower</option>
+                                            <option value="truss-bridge">Truss Bridge</option>
+                                            <option value="cantilever">Cantilever</option>
+                                            <option value="arch">Arch</option>
+                                            <option value="cardboard-castle">Cardboard Castle</option>
+                                            <option value="working-crane">Working Crane</option>
+                                            <option value="paper-city">Paper City</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="batch" class="mb-1.5 block text-sm font-medium">Preferred batch</label>
+                                    <div class="relative">
+                                        <select id="batch" name="batch" required class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none pr-10">
+                                            <option value="" disabled selected>Choose a batch</option>
+                                            <option value="Saturday · 10:00 AM – 12:00 PM">Saturday · 10:00 AM – 12:00 PM</option>
+                                            <option value="Saturday · 3:00 PM – 5:00 PM">Saturday · 3:00 PM – 5:00 PM</option>
+                                            <option value="Sunday · 10:00 AM – 12:00 PM">Sunday · 10:00 AM – 12:00 PM</option>
+                                            <option value="Sunday · 3:00 PM – 5:00 PM">Sunday · 3:00 PM – 5:00 PM</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="message" class="mb-1.5 block text-sm font-medium">Message (optional)</label>
+                                <textarea id="message" name="message" rows="4" class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none" placeholder="Anything we should know about your child? Allergies, interests, questions…"></textarea>
+                            </div>
+
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-4 text-base font-semibold text-secondary-foreground transition-transform hover:-translate-y-0.5">
+                                <i data-lucide="send" class="size-4"></i>
+                                Complete registration
+                            </button>
+                            <p class="text-center text-xs text-muted-foreground">
+                                Seats are limited. We’ll confirm availability before payment. [Editable: add your terms.]
+                            </p>
+                        </div>
+                    </form>
+
+                    <!-- Success State (Hidden by default) -->
+                    <div id="register-success" class="hidden rounded-3xl border border-border bg-card p-8 text-center shadow-[var(--shadow-lift)] sm:p-12 animate-fade-in-up">
+                        <i data-lucide="check-circle-2" class="mx-auto size-16 text-primary"></i>
+                        <h2 class="mt-5 font-display text-3xl font-bold">Registration received!</h2>
+                        <p class="mx-auto mt-3 max-w-md text-muted-foreground">
+                            Thank you for registering with Build Out Of The Box. We’ll confirm your child’s seat and batch details over phone or email shortly.
+                        </p>
+                        <div class="mt-8 flex flex-wrap justify-center gap-3">
+                            <a href="index.html" class="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+                                Back to home
+                            </a>
+                            <button type="button" onclick="resetRegisterForm()" class="rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted">
+                                Register another child
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="border-t border-border bg-muted/40">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+                <div class="max-w-xs">
+                    <a href="index.html#home" class="flex items-center gap-2.5">
+                        <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><i data-lucide="blocks" class="size-5"></i></span>
+                        <span class="font-display text-base font-bold leading-tight">Build Out Of The Box</span>
+                    </a>
+                    <p class="mt-4 text-sm leading-relaxed text-muted-foreground">Hands-on weekend engineering workshops where children aged 8–12 build real structures and grow real skills.</p>
+                    <div class="mt-5 flex gap-2">
+                        <a href="#" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="instagram" class="size-4"></i></a>
+                        <a href="#" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="facebook" class="size-4"></i></a>
+                        <a href="#" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="youtube" class="size-4"></i></a>
+                        <a href="#" class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"><i data-lucide="linkedin" class="size-4"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Quick Links</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="index.html#home" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Home</a></li>
+                        <li><a href="index.html#about" class="text-sm text-muted-foreground transition-colors hover:text-foreground">About</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Programs</a></li>
+                        <li><a href="index.html#gallery" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Gallery</a></li>
+                        <li><a href="index.html#testimonials" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Testimonials</a></li>
+                        <li><a href="index.html#faqs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQs</a></li>
+                        <li><a href="index.html#contact" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Programs</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cardboard Tower</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Truss Bridge</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cantilever</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Arch</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Cardboard Castle</a></li>
+                        <li><a href="index.html#programs" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Working Crane</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-sm font-semibold">Contact</h3>
+                    <ul class="mt-4 space-y-3 text-sm text-muted-foreground">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="size-4 shrink-0"></i><a href="tel:+9198205 00757" class="hover:text-foreground">+91 98205 00757</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="size-4 shrink-0"></i><a href="mailto:hello@buildoutofthebox.example" class="hover:text-foreground">hello@buildoutofthebox.example</a></li>
+                        <li class="text-pretty">[Your workshop address], India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row">
+                <p id="copyright-year">© Build Out Of The Box. All rights reserved.</p>
+                <div class="flex gap-6"><a href="#" class="hover:text-foreground">Privacy Policy</a><a href="#" class="hover:text-foreground">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top FAB -->
+    <div id="back-to-top">
+        <button type="button" onclick="scrollToTop()" id="back-to-top-btn" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-lift)] transition-all duration-300 opacity-0 translate-y-3 pointer-events-none hover:-translate-y-1">
+            <i data-lucide="arrow-up" class="size-5"></i>
+        </button>
+    </div>
+
+    <!-- WhatsApp FAB -->
+    <div id="whatsapp-fab">
+        <a href="https://wa.me/9198205 00757" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="fixed bottom-6 left-6 z-50 inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[var(--shadow-lift)] transition-transform hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.898 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24.044 12.045.044 5.463.044.104 5.403.101 11.986c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a11.96 11.96 0 005.71 1.454h.006c6.585 0 11.946-5.359 11.949-11.945a11.9 11.9 0 00-3.480-8.408" /></svg>
+        </a>
+    </div>
+
+    <!-- Global JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
